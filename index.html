@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Titles</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/7ee5f2ba27.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <a href="index.html">MovieDB</a>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="query-search" placeholder="Search...">
+            <button type="button" id="search-query-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="nav-menu">
+            <button type="button" class="nav-btn current" data-nav-category="home">Home</button>
+            <button type="button" class="nav-btn" data-nav-category="movies">Movies</button>
+            <button type="button" class="nav-btn" data-nav-category="series">Series</button>
+            <button type="button" class="nav-btn" data-nav-category="actors">Actors</button>
+        </div>
+
+        <div class="toggle">
+            <button type="button" id="toggle-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="results-container-layout">
+            <h1 id="results-container-title">Latest Titles</h1>
+            <div class="results-container">
+                <!-- Filled Dynamically -->
+            </div>
+
+            <div class="popup-box">
+                <!-- Filled Dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js" type="module" defer></script>
+</body>
+</html>
