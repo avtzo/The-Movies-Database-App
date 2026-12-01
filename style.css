@@ -9,6 +9,17 @@
     }
 }
 
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 *,
 ::before,
 ::after {
@@ -224,6 +235,10 @@ main {
     cursor: pointer;
     transition: 0.2s ease;
     z-index: 800;
+}
+
+.popup-box {
+    animation: scaleIn 0.2s ease forwards;
 }
 
 /* Responsive Styling */
