@@ -23,12 +23,21 @@ results.forEach(result => {
 });
 
 searchBtn.addEventListener("click", async () => {
-    resultsContainer.innerHTML = "";
-
     if (!isMobile() && userInput.value === "") {
         alert("Please search something.");
         return;
     }
+
+    if (isMobile()) {
+        userInput.classList.toggle("active");
+        return;
+    }
+    
+    if (isMobile() && userInput.value !== "") {
+        // Mobile Search Logic
+    }
+
+    resultsContainer.innerHTML = "";
 
     const data = await fetchData(userInput.value);    
     const results = data.results;
@@ -36,15 +45,6 @@ searchBtn.addEventListener("click", async () => {
     results.forEach(result => {
         resultsContainer.appendChild(displayTitle(result))
     })
-
-    
-    if (isMobile()) {
-        userInput.classList.toggle("active");
-    }
-
-    if (isMobile() && userInput.value !== "") {
-
-    }
 });
 
 document.addEventListener("keydown", (e) => {
