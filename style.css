@@ -50,6 +50,11 @@ html {
     font-weight: 700;
 }
 
+.current:hover {
+    transform: scale(1.3) !important;
+    border-bottom: none !important;
+}
+
 /* NAV Styling */
 
 nav {
@@ -158,6 +163,10 @@ nav {
 
 /* Main Styling */
 
+.results-container-layout {
+    position: relative;
+}
+
 #results-container-title {
     margin: 0 0 16px 24px;
     font-size: 3rem;
@@ -171,7 +180,112 @@ main {
     width: 100vw;
 }
 
+.popup-box {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, backdrop-filter 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.popup-box.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    backdrop-filter: blur(8px) grayscale(20%);
+    -webkit-backdrop-filter: blur(8px) grayscale(20%);
+    transition-delay: 0s;
+}
+
+.popup-box > div {
+    position: relative;
+    width: min(1000px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    border-radius: 25px;
+}
+
+.popup-box.visible > div {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.popup-box img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+    filter: blur(8px);
+}
+
+.popup-box h1 {
+    font-size: 3rem;
+    position: absolute;
+    bottom: 24px;
+    left: 32px;
+}
+
+#popup-img {
+    width: 220px;
+    position: absolute;
+    top: 32px;
+    left: 48px; 
+    filter: none;
+}
+
+.popup-info {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+}
+
+.popup-box .popup-genres {
+    color: var(--main-font-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: absolute;
+    bottom: 24px;
+    right: 32px;
+    font-size: 2rem;
+}
+
+.popup-box .popup-genres .popup-genre {
+    border: 2px solid var(--main-font-color);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.popup-box button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    color: black;
+    font-size: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 3px solid black;
+    border-radius: 50%;
+    padding: 5px;
+    cursor: pointer;
+    box-shadow: -3px 3px 30px 5px black;
+    transition: all 0.2s ease-out;
+}
+
+.popup-box button:hover {
+    transform: scale(1.1);
+}
+
 .results-container {
+    min-height: calc(100vh - 80px);
     display: grid;
     align-self: center;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -187,10 +301,12 @@ main {
     width: fit-content;
     background-color: #302b63;
     width: 250px;
+    height: 500px;
     border-radius: 10px;
     padding-bottom: 8px;
     margin-left: auto;
     margin-right: auto;
+    box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
 }
 
 .title-container:hover .learn-more-btn{
@@ -198,7 +314,7 @@ main {
 }
 
 .title-container:hover img {
-    opacity: 0.3;
+    filter: grayscale(100%) blur(2px);
 }
 
 .title-container img {
@@ -210,9 +326,9 @@ main {
 }
 
 .title-container h1 {
+    width: 95%;
     font-size: 1.5rem;
     font-weight: 400;
-    width: 60%;
     color: var(--main-font-color);
     margin-left: 8px;
     margin-top: 8px;
@@ -237,9 +353,6 @@ main {
     z-index: 800;
 }
 
-.popup-box {
-    animation: scaleIn 0.2s ease forwards;
-}
 
 /* Responsive Styling */
 
@@ -332,6 +445,7 @@ main {
 
     .title-container {
         width: 320px;
+        height: 550px;
     }
 
     .title-container img {
