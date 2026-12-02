@@ -12,11 +12,11 @@
 @keyframes scaleIn {
     from {
         opacity: 0;
-        transform: scale(0);
+        transform: scale(0) translate(-50%, -50%);
     }
     to {
         opacity: 1;
-        transform: scale(1);
+        transform: scale(1) translate(-50%, -50%);
     }
 }
 
@@ -64,8 +64,11 @@ nav {
     width: 100vw;
     height: 80px;
     background-color: #302b63;
-    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
     padding: 0 20px;
+    z-index: 999;
+    position: fixed;
+    top: 0;
 }
 
 .logo a {
@@ -180,89 +183,122 @@ main {
     width: 100vw;
 }
 
-.popup-box {
+body:has(.popup-box.visible)::before {
+    content: "";
     position: fixed;
     inset: 0;
     z-index: 999;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px) grayscale(25%);
+}
+
+.popup-box {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1000px;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.5);
+    animation: scaleIn 0.3s ease;
+    border-radius: 25px;
+}
+
+.popup-box > img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    filter: blur(3px) grayscale(25%);
+}
+
+.popup-box-layout {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.2s ease, backdrop-filter 0.2s ease, visibility 0s linear 0.2s;
+    justify-content: space-between;
 }
 
 .popup-box.visible {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    backdrop-filter: blur(8px) grayscale(20%);
-    -webkit-backdrop-filter: blur(8px) grayscale(20%);
-    transition-delay: 0s;
+    display: flex;
 }
 
-.popup-box > div {
-    position: relative;
-    width: min(1000px, 100%);
-    max-height: 90vh;
-    overflow: auto;
-    opacity: 0;
-    transform: translateY(12px) scale(0.96);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    border-radius: 25px;
-}
-
-.popup-box.visible > div {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-}
-
-.popup-box img {
-    width: 100%;
-    object-fit: cover;
-    border-radius: 25px;
-    filter: blur(8px);
-}
-
-.popup-box h1 {
-    font-size: 3rem;
-    position: absolute;
-    bottom: 24px;
-    left: 32px;
-}
-
-#popup-img {
+.popup-box-layout > img {
+    margin: 32px 0 0 32px;
     width: 220px;
-    position: absolute;
-    top: 32px;
-    left: 48px; 
     filter: none;
+    border-radius: 20px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-right: 32px;
 }
 
-.popup-info {
+.popup-box-layout > img:hover {
+    transform: scale(1.025);
+}
+
+.popup-box-layout > div {
+    margin: auto;
     display: flex;
     flex-direction: column;
-    position: absolute;
+    align-items: center;
 }
 
-.popup-box .popup-genres {
-    color: var(--main-font-color);
+.popup-box-layout > div h1 {
+    font-size: 3rem;
+}
+
+#popup-genres {
+    margin: 8px 0;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    position: absolute;
-    bottom: 24px;
-    right: 32px;
-    font-size: 2rem;
+    gap: 8px;
 }
 
-.popup-box .popup-genres .popup-genre {
+#popup-genres p {
+    color: var(--main-font-color);
+    font-size: 1rem;
+    font-weight: 450;
     border: 2px solid var(--main-font-color);
-    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.5);
     padding: 8px;
+    border-radius: 16px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.tagline {
+    color: var(--main-font-color);
+    margin-top: 16px;
+    font-size: 1.5rem;
+    font-weight: 200;
+}
+
+#prod-companies {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+#prod-companies img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: var(--main-font-color);
+    padding: 8px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+}
+
+#prod-companies img:hover {
+    transform: scale(1.05);
 }
 
 .popup-box button {
@@ -270,18 +306,26 @@ main {
     top: 16px;
     right: 16px;
     color: black;
-    font-size: 1.5rem;
+    font-size: 1rem;
     background: rgba(0, 0, 0, 0.3);
-    border: 3px solid black;
+    border: 2px solid black;
     border-radius: 50%;
     padding: 5px;
     cursor: pointer;
-    box-shadow: -3px 3px 30px 5px black;
+    box-shadow: -3px 3px 30px black;
     transition: all 0.2s ease-out;
 }
 
 .popup-box button:hover {
     transform: scale(1.1);
+}
+
+#plot {
+    width: 60%;
+    font-weight: 500;
+    color: var(--main-font-color);
+    position: absolute;
+    bottom: -120px;
 }
 
 .results-container {
@@ -327,11 +371,25 @@ main {
 
 .title-container h1 {
     width: 95%;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 400;
     color: var(--main-font-color);
     margin-left: 8px;
     margin-top: 8px;
+}
+
+.title-container p {
+    color: gray;
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    font-weight: 300;
+}
+
+.title-container p span {
+    color: var(--secondary-font-color);
+    font-weight: 200;
+    margin-left: 4px;
 }
 
 .learn-more-btn {
